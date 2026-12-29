@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سفرة بيت | منصة الأسر المنتجة والتوصيل</title>
+    <link rel="icon" href="assets/icons/favicon.svg" />
+  <link rel="stylesheet" href="css/fonts.css" />
+  <link rel="stylesheet" href="css/tailwind.css" />
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- ==================== TOP MODERN HEADER ==================== -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Brand & Location -->
+        <div class="flex items-center gap-3 sm:gap-5">
+          <button type="button" id="brandHomeBtn" class="flex items-center gap-2.5 text-right group">
+            <div class="w-11 h-11 rounded-2xl bg-keeta text-keeta-ink font-black flex items-center justify-center shadow-sm group-hover:scale-105 transition shrink-0">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 14h18" />
+                <path d="M5 14a7 7 0 0 1 14 0" />
+                <path d="M12 7V5" />
+                <path d="M7 18h10" />
+              </svg>
+            </div>
+            <div>
+              <h1 class="text-lg sm:text-xl font-black text-gray-900 leading-none">سفرة بيت</h1>
+              <p class="text-[11px] font-semibold text-gray-500 mt-0.5">منصة الأسر المنتجة</p>
+            </div>
+          </button>
+
+          <!-- Location Selector -->
+          <div class="hidden sm:flex items-center gap-2 bg-gray-50 hover:bg-gray-100 border border-gray-200/80 rounded-2xl px-3 py-2 transition">
+            <svg class="w-4 h-4 text-coral shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            <select id="locationSelect" aria-label="اختر الموقع" class="bg-transparent text-xs font-bold text-gray-800 focus:outline-none cursor-pointer">
+              <option value="الدمام - الشاطئ">الدمام - حي الشاطئ</option>
+              <option value="الدمام - الفيصلية">الدمام - حي الفيصلية</option>
+              <option value="الدمام - حي أحد">الدمام - حي أحد</option>
+              <option value="الدمام - المزروعية">الدمام - حي المزروعية</option>
+              <option value="الأحساء - الهفوف">الأحساء - الهفوف</option>
+              <option value="الأحساء - المبرز">الأحساء - المبرز</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Role Tabs -->
+        <nav aria-label="الأدوار" class="flex items-center gap-1 bg-gray-100 p-1 rounded-2xl overflow-x-auto no-scrollbar max-w-full">
+          <button type="button" data-role="customer" class="role-tab px-3.5 py-2 rounded-xl text-xs font-extrabold transition bg-keeta text-gray-900 shadow-sm whitespace-nowrap">
+            العميل
+          </button>
+          <button type="button" data-role="merchant" class="role-tab px-3.5 py-2 rounded-xl text-xs font-bold transition text-gray-600 hover:text-gray-900 whitespace-nowrap">
+            الأسرة المنتجة
+          </button>
+          <button type="button" data-role="driver" class="role-tab px-3.5 py-2 rounded-xl text-xs font-bold transition text-gray-600 hover:text-gray-900 whitespace-nowrap">
+            المندوب
+          </button>
+          <button type="button" data-role="admin" class="role-tab px-3.5 py-2 rounded-xl text-xs font-bold transition text-gray-600 hover:text-gray-900 whitespace-nowrap">
+            الإدارة
+          </button>
+        </nav>
+
+        <!-- Cart Button -->
+        <button type="button" id="openCartBtn" class="relative px-4 py-2.5 rounded-2xl bg-gray-900 hover:bg-gray-800 active:scale-[0.98] text-white font-bold text-xs sm:text-sm shadow-sm transition flex items-center gap-2 shrink-0">
+          <svg class="w-4 h-4 text-keeta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <circle cx="9" cy="21" r="1" />
+            <circle cx="20" cy="21" r="1" />
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+          </svg>
+          <span>السلة</span>
+          <span id="cartBadge" class="bg-keeta text-gray-900 px-2 py-0.5 rounded-full text-xs font-black">0</span>
+        </button>
+      </div>
+
+      <!-- Mobile Location + Search Bar -->
+      <div id="customerHeaderTools" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+        <div class="flex sm:hidden items-center gap-2 bg-gray-50 border border-gray-200 rounded-2xl px-3 py-2">
+          <svg class="w-4 h-4 text-coral shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+          <select id="locationSelectMobile" class="bg-transparent text-xs font-bold text-gray-800 w-full focus:outline-none">
+            <option value="الدمام - الشاطئ">الدمام - حي الشاطئ</option>
+            <option value="الدمام - الفيصلية">الدمام - حي الفيصلية</option>
+            <option value="الدمام - حي أحد">الدمام - حي أحد</option>
+            <option value="الدمام - المزروعية">الدمام - حي المزروعية</option>
+            <option value="الأحساء - الهفوف">الأحساء - الهفوف</option>
+            <option value="الأحساء - المبرز">الأحساء - المبرز</option>
+          </select>
+        </div>
+
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 text-gray-400 absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input
+            type="search"
+            id="storeSearchInput"
+            placeholder="ابحث عن مطبخ، أسرة منتجة، أو طبقك المفضل (كبسة، بسبوسة، مشاوي...)"
+            class="w-full pr-11 pl-4 py-2.5 rounded-2xl bg-gray-100/90 focus:bg-white border border-transparent focus:border-keeta text-sm font-medium focus:outline-none transition"
+          />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+
+    <!-- ==================== 1. CUSTOMER VIEW ==================== -->
+    <section id="view-customer" class="role-view space-y-6">
+
+      <!-- Customer Sub-Navigation Pills -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <button type="button" data-csub="stores" class="csub-btn px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold bg-gray-900 text-white shadow-sm transition whitespace-nowrap">
+            الأسر المنتجة
+          </button>
+          <button type="button" data-csub="orders" class="csub-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-gray-700 border border-gray-200 hover:bg-gray-50 transition whitespace-nowrap flex items-center gap-1.5">
+            <span>تتبع طلباتي</span>
+            <span id="activeOrdersDot" class="w-2 h-2 rounded-full bg-emerald-500 live-dot"></span>
+          </button>
+          <button type="button" data-csub="tickets" class="csub-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-gray-700 border border-gray-200 hover:bg-gray-50 transition whitespace-nowrap">
+            الدعم والتذاكر
+          </button>
+        </div>
+        <p id="currentLocationLabel" class="text-xs font-bold text-gray-500 hidden sm:block"></p>
+      </div>
+
+      <!-- SUB-PANEL: STORES & STORE DETAIL -->
+      <div id="csub-stores" class="csub-panel space-y-6">
+
+        <!-- Home Feed Container (Hidden when inside a specific store) -->
+        <div id="homeFeedContainer" class="space-y-6">
+          <!-- Modern Promotional Hero Banner -->
+          <div class="relative overflow-hidden rounded-3xl bg-gradient-to-l from-keeta via-amber-300 to-yellow-200 p-4 sm:p-5 shadow-card">
+            <div class="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+              <div class="space-y-2.5 max-w-xl">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gray-900 text-keeta text-xs font-black">
+                  <span class="w-1.5 h-1.5 rounded-full bg-keeta live-dot"></span>
+                  عرض الإطلاق • توصيل مجاني لأول طلب
+                </span>
+                <h2 class="text-lg sm:text-2xl font-black text-gray-900 leading-snug">
+                  <span class="block">أطباق بيتية طازجة</span><span class="block">توصلك ساخنة لباب بيتك</span>
+                </h2>
+                <p class="text-sm sm:text-base font-semibold text-gray-800/90">
+                  اختر الأسرة المنتجة التي تحبها وادخل لمتجرها لاستعراض القائمة الكاملة والطلب خلال ثوانٍ.
+                </p>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <div class="bg-white/90 backdrop-blur rounded-2xl p-4 shadow-sm text-center min-w-[110px]">
+                  <p class="text-2xl font-black text-coral">0 ريال</p>
+                  <p class="text-xs font-bold text-gray-600 mt-0.5">توصيل أول طلب</p>
+                </div>
+                <div class="bg-gray-900 text-white rounded-2xl p-4 shadow-sm text-center min-w-[110px]">
+                  <p class="text-2xl font-black text-keeta">25 د</p>
+                  <p class="text-xs font-bold text-gray-300 mt-0.5">متوسط التوصيل</p>
+                </div>
+              </div>
+            </div>
+            <!-- Decorative blobs -->
+            <div class="absolute -left-10 -bottom-10 w-48 h-48 rounded-full bg-white/30 blur-2xl pointer-events-none"></div>
+            <div class="absolute right-10 -top-12 w-40 h-40 rounded-full bg-orange-400/20 blur-2xl pointer-events-none"></div>
+          </div>
+
+          <!-- Horizontal Categories Bar -->
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base sm:text-lg font-black text-gray-900">التصنيفات</h3>
+              <span id="storesCountLabel" class="text-xs font-bold text-gray-500"></span>
+            </div>
+            <div id="categoryChipsBar" class="flex items-center gap-2.5 overflow-x-auto pb-2">
+              <!-- Populated via JS -->
+            </div>
+          </div>
+
+          <!-- Stores Grid (Store-First Flow) -->
+          <div id="storesListContainer" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+        </div>
+
+        <!-- Single Store Detail View (Shown when clicking a store) -->
+        <div id="singleStoreContainer" class="hidden space-y-6"></div>
+      </div>
+
+      <!-- SUB-PANEL: LIVE ORDER TRACKER -->
+      <div id="csub-orders" class="csub-panel hidden space-y-5">
+        <div id="customerOrdersContainer" class="space-y-5"></div>
+      </div>
+
+      <!-- SUB-PANEL: SUPPORT TICKETS -->
+      <div id="csub-tickets" class="csub-panel hidden space-y-5">
+        <div class="bg-white rounded-3xl p-6 shadow-card border border-gray-100">
+          <h3 class="text-lg font-black text-gray-900 mb-4">فتح تذكرة دعم جديدة</h3>
+          <form id="ticketForm" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <input
+              type="text"
+              id="ticketOrderInput"
+              placeholder="رقم الطلب (مثال: ORD-1001 - اختياري)"
+              class="px-4 py-3 rounded-2xl bg-gray-50 border border-gray-200 text-sm font-medium focus:outline-none focus:bg-white focus:border-keeta"
+            />
+            <input
+              type="text"
+              id="ticketSubjectInput"
+              placeholder="عنوان المشكلة أو الاستفسار"
+              required
+              class="px-4 py-3 rounded-2xl bg-gray-50 border border-gray-200 text-sm font-medium focus:outline-none focus:bg-white focus:border-keeta"
+            />
+            <textarea
+              id="ticketMessageInput"
+              rows="3"
+              placeholder="اكتب تفاصيل المشكلة بوضوح وسنقوم بخدمتك فوراً..."
+              required
+              class="sm:col-span-2 px-4 py-3 rounded-2xl bg-gray-50 border border-gray-200 text-sm font-medium focus:outline-none focus:bg-white focus:border-keeta"
+            ></textarea>
+            <div class="sm:col-span-2 flex justify-end">
+              <button type="submit" class="px-6 py-3 rounded-2xl bg-keeta hover:bg-keeta-dark text-gray-900 text-sm font-black shadow-sm transition">
+                إرسال التذكرة
+              </button>
+            </div>
+          </form>
+        </div>
+        <div id="customerTicketsContainer" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. MERCHANT VIEW ==================== -->
+    <section id="view-merchant" class="role-view hidden space-y-6">
+      <div class="bg-white rounded-3xl p-6 shadow-card border border-gray-100 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-keeta-light text-amber-800 text-xs font-black mb-2">بوابة الشركاء</span>
+          <h2 class="text-2xl font-black text-gray-900">لوحة تحكم الأسرة المنتجة</h2>
+          <p class="text-sm text-gray-500">أدر حالة متجرك، أضف أطباقك، وتابع تجهيز الطلبات لحظة بلحظة.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <select id="merchantStoreSelect" class="px-4 py-2.5 rounded-2xl border border-gray-200 text-sm font-bold bg-gray-50"></select>
+          <button type="button" id="merchantToggleOpenBtn" class="px-5 py-2.5 rounded-2xl bg-gray-900 hover:bg-gray-800 text-keeta text-sm font-black transition">
+            تغيير حالة المتجر
+          </button>
+        </div>
+      </div>
+
+      <div id="merchantStatsRow" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-3xl p-6 shadow-card border border-gray-100 space-y-5">
+          <h3 class="text-lg font-black text-gray-900">إضافة طبق جديد</h3>
+          <form id="merchantAddProductForm" class="space-y-3">
+            <input type="text" id="prodNameInput" placeholder="اسم الطبق (مثال: مقلوبة دجاج)" required class="w-full px-4 py-3 rounded-2xl bg-gray-50 border border-gray-200 text-sm font-medium focus:bg-white focus:border-keeta focus:outline-none" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input type="number" id="prodPriceInput" placeholder="السعر بالريال" min="1" required class="w-full px-4 py-3 rounded-2xl bg-gray-50 border border-gray-200 text-sm font-medium focus:bg-white focus:border-keeta focus:outline-none" />
+              <select id="prodCategoryInput" class="w-full px-4 py-3 rounded-2xl bg-gray-50 border border-gray-200 text-sm font-bold">
+                <option value="شعبي">شعبي</option>
+                <option value="حلويات">حلويات</option>
+                <option value="معجنات">معجنات</option>
+                <option value="مشاوي">مشاوي</option>
+                <option value="مشروبات">مشروبات</option>
+              </select>
+            </div>
+            <input type="url" id="prodImageInput" placeholder="رابط صورة الطبق (اختياري)" class="w-full px-4 py-3 rounded-2xl bg-gray-50 border border-gray-200 text-sm font-medium focus:bg-white focus:border-keeta focus:outline-none" />
+            <textarea id="prodDescInput" rows="2" placeholder="وصف المكونات أو الحجم..." class="w-full px-4 py-3 rounded-2xl bg-gray-50 border border-gray-200 text-sm font-medium focus:bg-white focus:border-keeta focus:outline-none"></textarea>
+            <button type="submit" class="w-full py-3 rounded-2xl bg-keeta hover:bg-keeta-dark text-gray-900 text-sm font-black transition">
+              إضافة الطبق للقائمة
+            </button>
+          </form>
+
+          <div class="border-t border-gray-100 pt-5">
+            <h4 class="text-base font-black text-gray-900 mb-3">أطباق المتجر الحالية</h4>
+            <div id="merchantProductsContainer" class="space-y-2.5"></div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 shadow-card border border-gray-100 space-y-4">
+          <h3 class="text-lg font-black text-gray-900">الطلبات الواردة للمتجر</h3>
+          <div id="merchantOrdersContainer" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. DRIVER VIEW ==================== -->
+    <section id="view-driver" class="role-view hidden space-y-6">
+      <div class="bg-white rounded-3xl p-6 shadow-card border border-gray-100">
+        <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-black mb-2">كباتن سفرة بيت</span>
+        <h2 class="text-2xl font-black text-gray-900">لوحة تحكم المندوب</h2>
+        <p class="text-sm text-gray-500">استلم الطلبات الجاهزة من الأسر المنتجة وتابع أرباح التوصيل اليومية.</p>
+      </div>
+
+      <div id="driverStatsRow" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-3xl p-6 shadow-card border border-gray-100 space-y-4">
+          <h3 class="text-lg font-black text-gray-900">طلبات جاهزة للاستلام</h3>
+          <div id="driverAvailableContainer" class="space-y-3"></div>
+        </div>
+        <div class="bg-white rounded-3xl p-6 shadow-card border border-gray-100 space-y-4">
+          <h3 class="text-lg font-black text-gray-900">طلباتي الحالية والمكتملة</h3>
+          <div id="driverAssignedContainer" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. ADMIN VIEW ==================== -->
+    <section id="view-admin" class="role-view hidden space-y-6">
+      <div class="bg-white rounded-3xl p-6 shadow-card border border-gray-100 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-gray-900 text-keeta text-xs font-black mb-2">لوحة التحكم المركزية</span>
+          <h2 class="text-2xl font-black text-gray-900">الإدارة الشاملة للمنصة</h2>
+          <p class="text-sm text-gray-500">مراقبة المبيعات، الأسر المنتجة، جميع الطلبات، وتذاكر الدعم.</p>
+        </div>
+        <button type="button" id="adminResetBtn" class="px-5 py-2.5 rounded-2xl bg-red-50 hover:bg-red-100 text-red-700 text-sm font-black transition">
+          إعادة ضبط البيانات التجريبية
+        </button>
+      </div>
+
+      <div id="adminStatsRow" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-3xl p-6 shadow-card border border-gray-100 space-y-5">
+          <h3 class="text-lg font-black text-gray-900">إضافة أسرة منتجة جديدة</h3>
+          <form id="adminAddStoreForm" class="space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input type="text" id="storeNameInput" placeholder="اسم الأسرة / المتجر" required class="w-full px-4 py-3 rounded-2xl bg-gray-50 border border-gray-200 text-sm font-medium focus:bg-white focus:border-keeta focus:outline-none" />
+              <input type="text" id="storeOwnerInput" placeholder="اسم صاحبة المتجر" required class="w-full px-4 py-3 rounded-2xl bg-gray-50 border border-gray-200 text-sm font-medium focus:bg-white focus:border-keeta focus:outline-none" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <select id="storeCategoryInput" class="w-full px-4 py-3 rounded-2xl bg-gray-50 border border-gray-200 text-sm font-bold">
+                <option value="شعبي">شعبي</option>
+                <option value="حلويات">حلويات</option>
+                <option value="معجنات">معجنات</option>
+                <option value="مشاوي">مشاوي</option>
+                <option value="مشروبات">مشروبات</option>
+              </select>
+              <input type="text" id="storeCityInput" value="الدمام - حي الشاطئ" placeholder="المدينة / الحي" required class="w-full px-4 py-3 rounded-2xl bg-gray-50 border border-gray-200 text-sm font-medium focus:bg-white focus:border-keeta focus:outline-none" />
+            </div>
+            <button type="submit" class="w-full py-3 rounded-2xl bg-keeta hover:bg-keeta-dark text-gray-900 text-sm font-black transition">
+              إضافة المتجر
+            </button>
+          </form>
+
+          <div class="border-t border-gray-100 pt-5">
+            <h4 class="text-base font-black text-gray-900 mb-3">الأسر المسجلة</h4>
+            <div id="adminStoresContainer" class="space-y-2.5"></div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 shadow-card border border-gray-100 space-y-4">
+          <h3 class="text-lg font-black text-gray-900">تذاكر الدعم والشكاوى</h3>
+          <div id="adminTicketsContainer" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-3xl p-6 shadow-card border border-gray-100 space-y-4">
+        <h3 class="text-lg font-black text-gray-900">سجل جميع الطلبات</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-right border-collapse text-sm">
+            <thead>
+              <tr class="bg-gray-50 text-gray-600 border-b border-gray-200">
+                <th class="py-3.5 px-4 font-extrabold rounded-tr-2xl">رقم الطلب</th>
+                <th class="py-3.5 px-4 font-extrabold">الأسرة</th>
+                <th class="py-3.5 px-4 font-extrabold">العميل</th>
+                <th class="py-3.5 px-4 font-extrabold">الإجمالي</th>
+                <th class="py-3.5 px-4 font-extrabold">الحالة</th>
+                <th class="py-3.5 px-4 font-extrabold rounded-tl-2xl">الفاتورة</th>
+              </tr>
+            </thead>
+            <tbody id="adminOrdersTbody" class="divide-y divide-gray-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FLOATING CART BAR (MOBILE) ==================== -->
+  <button
+    type="button"
+    id="floatingCartBar"
+    class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-30 w-[92%] max-w-md bg-gray-900 text-white rounded-2xl px-4 py-3.5 shadow-float flex items-center justify-between gap-3 md:hidden"
+  >
+    <div class="flex items-center gap-2.5">
+      <span id="floatCartCount" class="w-7 h-7 rounded-xl bg-keeta text-gray-900 text-xs font-black flex items-center justify-center">0</span>
+      <span class="text-sm font-extrabold">عرض السلة</span>
+    </div>
+    <span id="floatCartTotal" class="text-sm font-black text-keeta">0 ريال</span>
+  </button>
+
+  <!-- ==================== CART DRAWER ==================== -->
+  <div id="cartBackdrop" class="fixed inset-0 z-40 bg-gray-900/45 backdrop-blur-[2px] hidden"></div>
+  <aside id="cartDrawer" aria-label="سلة المشتريات" class="drawer-panel closed fixed top-0 left-0 z-50 h-full w-full max-w-md bg-white shadow-2xl flex flex-col">
+    <div class="px-5 py-4 border-b border-gray-100 flex items-center justify-between">
+      <div>
+        <h3 class="text-lg font-black text-gray-900">سلة المشتريات</h3>
+        <p id="cartStoreSubtitle" class="text-xs font-semibold text-gray-500">أضف أطباقك المفضلة</p>
+      </div>
+      <button type="button" id="closeCartBtn" aria-label="إغلاق السلة" class="w-9 h-9 rounded-xl bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-700 font-black transition">
+        ✕
+      </button>
+    </div>
+
+    <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-3 bg-gray-50/50"></div>
+
+    <div class="p-5 border-t border-gray-100 bg-white space-y-4">
+      <div class="space-y-1.5 text-sm">
+        <div class="flex items-center justify-between text-gray-600 font-semibold">
+          <span>المجموع الفرعي</span>
+          <span id="cartSubtotalText">0 ريال</span>
+        </div>
+        <div class="flex items-center justify-between text-gray-600 font-semibold">
+          <span>رسوم التوصيل</span>
+          <span id="cartDeliveryText" class="text-emerald-600 font-extrabold">مجاني</span>
+        </div>
+        <div class="flex items-center justify-between text-base font-black text-gray-900 pt-2 border-t border-dashed border-gray-200">
+          <span>الإجمالي النهائي</span>
+          <span id="cartTotalText" class="text-coral">0 ريال</span>
+        </div>
+      </div>
+
+      <form id="checkoutForm" class="space-y-2.5">
+        <input type="text" id="checkoutNameInput" placeholder="الاسم الكامل" required class="w-full px-4 py-2.5 rounded-xl bg-gray-50 border border-gray-200 text-sm font-medium focus:bg-white focus:border-keeta focus:outline-none" />
+        <input type="tel" id="checkoutPhoneInput" placeholder="رقم الجوال (05xxxxxxxx)" required class="w-full px-4 py-2.5 rounded-xl bg-gray-50 border border-gray-200 text-sm font-medium focus:bg-white focus:border-keeta focus:outline-none" />
+        <input type="text" id="checkoutAddressInput" placeholder="العنوان التفصيلي (الحي / الشارع)" required class="w-full px-4 py-2.5 rounded-xl bg-gray-50 border border-gray-200 text-sm font-medium focus:bg-white focus:border-keeta focus:outline-none" />
+        <select id="checkoutPaymentInput" class="w-full px-4 py-2.5 rounded-xl bg-gray-50 border border-gray-200 text-sm font-bold">
+          <option value="دفع عند الاستلام">دفع عند الاستلام</option>
+          <option value="تحويل بنكي / مدى">تحويل بنكي / مدى</option>
+          <option value="Apple Pay">Apple Pay</option>
+        </select>
+        <button type="submit" class="w-full py-3.5 rounded-2xl bg-keeta hover:bg-keeta-dark text-gray-900 font-black text-sm shadow-sm transition">
+          تأكيد وإرسال الطلب
+        </button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- ==================== INVOICE MODAL ==================== -->
+  <div id="invoiceModal" class="fixed inset-0 z-50 bg-gray-900/50 backdrop-blur-[2px] hidden items-center justify-center p-4">
+    <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden border border-gray-100">
+      <div class="px-6 py-4 bg-keeta flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-black text-gray-900">فاتورة الطلب</h3>
+          <p class="text-xs font-bold text-gray-800/80">سفرة بيت • منصة الأسر المنتجة</p>
+        </div>
+        <button type="button" id="closeInvoiceBtn" aria-label="إغلاق" class="w-9 h-9 rounded-xl bg-white/80 hover:bg-white flex items-center justify-center text-gray-900 font-black">
+          ✕
+        </button>
+      </div>
+      <div id="invoiceModalBody" class="p-6 space-y-4 text-sm"></div>
+    </div>
+  </div>
+
+  <!-- ==================== INLINE ACTION BANNER ==================== -->
+  <div id="actionBanner" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-lg bg-white border border-gray-200 shadow-2xl rounded-2xl p-4 hidden">
+    <p id="actionBannerText" class="text-sm font-extrabold text-gray-900 mb-2.5"></p>
+    <div id="actionBannerInputWrap" class="hidden mb-3">
+      <input type="text" id="actionBannerInput" class="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 border border-gray-200 text-sm font-medium focus:bg-white focus:border-keeta focus:outline-none" />
+    </div>
+    <div class="flex items-center justify-end gap-2">
+      <button type="button" id="actionBannerCancel" class="px-4 py-2 rounded-xl border border-gray-200 text-xs font-bold text-gray-700 hover:bg-gray-50">
+        إلغاء
+      </button>
+      <button type="button" id="actionBannerConfirm" class="px-4 py-2 rounded-xl bg-keeta hover:bg-keeta-dark text-xs font-black text-gray-900">
+        تأكيد
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastNotification" class="fixed bottom-5 right-5 z-50 bg-gray-900 text-white text-xs sm:text-sm font-bold px-4 py-3 rounded-2xl shadow-float opacity-0 pointer-events-none transition-opacity duration-200"></div>
+
+    <script src="js/images.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/account.js"></script>
+  <script src="js/home.js"></script>
+  <script src="js/product.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>
